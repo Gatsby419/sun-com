@@ -38,8 +38,8 @@ function ShieldIcon() {
 
 function SolarVisual() {
   return (
-    <div className="solar-visual" aria-label="Solar panels at sunset">
-      <Image src="/suncom-home.svg" alt="Solar-powered home" fill priority sizes="(max-width: 900px) 100vw, 52vw" />
+    <div className="solar-visual">
+      <Image src="/suncom-rooftop.jpg" alt="Blue rooftop solar panels on a modern home" fill preload sizes="(max-width: 900px) 100vw, 50vw" />
       <div className="visual-badge">
         <span className="badge-icon"><BoltIcon /></span>
         <span><small>Estimated savings</small><strong>₦420k / year</strong></span>
@@ -63,10 +63,10 @@ export default function Home() {
           <span>SunCom</span>
         </Link>
         <nav className="nav-links" aria-label="Main navigation">
-          <Link href="#products">Products</Link>
-          <Link href="#calculator">Solar Calculator</Link>
-          <Link href="#services">Services</Link>
-          <Link href="#about">About</Link>
+          <Link href="/products">Products</Link>
+          <Link href="/calculator">Solar Calculator</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/company">For Companies</Link>
         </nav>
         <div className="nav-actions">
           <Link className="login-link" href="/login">Log in</Link>
@@ -78,7 +78,7 @@ export default function Home() {
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> POWERING NIGERIA&apos;S FUTURE</div>
-            <h1>Better solar.<br /><em>Smarter living.</em></h1>
+            <h1>Better solar.<br /><span>Smarter living.</span></h1>
             <p>Reliable solar systems, quality equipment, and expert installation — designed around how you live and work.</p>
             <div className="hero-actions">
               <Link className="primary-button" href="#calculator">Calculate my solar needs <ArrowIcon /></Link>
@@ -102,7 +102,7 @@ export default function Home() {
               <span className="section-kicker">FEATURED PRODUCTS</span>
               <h2>Built for Nigerian homes</h2>
             </div>
-            <Link className="text-button" href="#shop">View all equipment <ArrowIcon /></Link>
+            <Link className="text-button" href="/products">View all equipment <ArrowIcon /></Link>
           </div>
           <div className="product-grid">
             {products.map((product) => (
