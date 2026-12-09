@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280">
+  <rect width="420" height="280" rx="24" fill="#edf1ef"/>
+  <rect x="105" y="62" width="210" height="156" rx="14" fill="#fbfcf9" stroke="#dde6e3" stroke-width="7"/>
+  <rect x="126" y="84" width="92" height="70" rx="7" fill="#29484a"/>
+  <circle cx="260" cy="119" r="15" fill="#d9f36a"/>
+  <circle cx="260" cy="119" r="5" fill="#17351f"/>
+  <text x="242" y="181" font-family="Arial" font-size="13" font-weight="700" fill="#91aa24">SUNCOM</text>
+</svg>

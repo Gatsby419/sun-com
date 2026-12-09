@@ -16,6 +16,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## SunCom API and database
+
+1. Copy `api/.env.example` to `api/.env` and set a strong local database password.
+2. Docker Compose reads that same password from `api/.env` and exposes PostgreSQL only on localhost.
+3. Start PostgreSQL with `npm run db:up` (Docker Compose required).
+4. Run the initial schema migration with `npm run api:migrate`.
+5. Set `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME`, and `BOOTSTRAP_ADMIN_PASSWORD` in `api/.env`, then run `npm run api:admin:bootstrap`.
+6. Start the API with `npm run api:dev`.
+7. Copy `.env.example` to `.env.local`, then start the frontend with `npm run dev`.
+
+The API listens on port 3001. Registration, login, current-session lookup, and logout are served under `/api/auth`. Session cookies are HTTP-only; passwords are stored as scrypt hashes. Installation-company accounts require SunCom approval before the company portal is enabled.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

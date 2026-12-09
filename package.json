@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "api:dev": "npm --prefix api run start:dev",
+    "api:build": "npm --prefix api run build",
+    "api:migrate": "npm --prefix api run migration:run",
+    "api:admin:bootstrap": "npm --prefix api run admin:bootstrap",
+    "db:up": "docker compose --env-file api/.env -f api/docker-compose.yml up -d database",
+    "db:down": "docker compose --env-file api/.env -f api/docker-compose.yml down"
   },
   "dependencies": {
     "next": "16.5.0",
