@@ -35,7 +35,7 @@ export default function LoginPage() {
   return (
     <div className="site-shell">
       <SiteHeader />
-      <main className="auth-page">
+      <main className="auth-page account-entry">
         <form className="auth-card" onSubmit={handleSubmit}>
           <span className="section-kicker">WELCOME BACK</span>
           <h1>Log in to SunCom</h1>

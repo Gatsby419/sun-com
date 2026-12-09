@@ -49,7 +49,7 @@ export default function RegisterPage() {
   return (
     <div className="site-shell">
       <SiteHeader />
-      <main className="auth-page">
+      <main className="auth-page account-entry">
         <form className="auth-card register-card" onSubmit={handleSubmit}>
           <span className="section-kicker">JOIN SUNCOM</span>
           <h1>Create an account</h1>
