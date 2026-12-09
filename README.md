@@ -41,8 +41,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Vercel deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[Open SunCom on Vercel](https://sun-com-git-master-gatsbys-projects-42c59604.vercel.app/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel deploys the Next.js frontend from `master`. The root `vercel.json` selects the Next.js preset, and `.vercelignore` excludes the standalone NestJS service in `api/` from the frontend build.
+
+Login and registration require a hosted NestJS API and PostgreSQL database. Set `NEXT_PUBLIC_API_URL` in Vercel to the hosted HTTPS API URL ending in `/api`.
