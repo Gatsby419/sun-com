@@ -49,4 +49,4 @@ Vercel deploys the Next.js frontend from `master`. The frontend project uses the
 
 Login and registration require a hosted NestJS API and PostgreSQL database. The Vercel production frontend defaults to `https://sun-com-1orp-iota.vercel.app`. To use another API, set `ACCOUNT_API_ORIGIN` to its HTTPS origin without the `/api` suffix, then redeploy. Next.js forwards `/api/*` to the hosted service so that login cookies use the SunCom domain. Verify the connection at `/api/health` on the frontend.
 
-Connect the Neon integration to the API project so it receives `DATABASE_URL` in Production. Set `RUN_MIGRATIONS=true` on the API project for initial schema setup.
+Connect the Neon integration to the API project so it receives `DATABASE_URL` in Production. The API applies pending migrations at startup on Vercel Production. Use `RUN_MIGRATIONS=true` to enable the same behavior in other environments.
