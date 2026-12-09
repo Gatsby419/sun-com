@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
-const accountApiOrigin = process.env.ACCOUNT_API_ORIGIN?.trim().replace(/\/+$/, "");
+const accountApiOrigin =
+  process.env.ACCOUNT_API_ORIGIN?.trim().replace(/\/+$/, "") ||
+  (process.env.VERCEL_ENV === "production" ? "https://sun-com-1orp-iota.vercel.app" : undefined);
 
 const nextConfig: NextConfig = {
   ...(accountApiOrigin && {
