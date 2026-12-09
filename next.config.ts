@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
+const accountApiOrigin = process.env.ACCOUNT_API_ORIGIN?.trim().replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(accountApiOrigin && {
+    env: { NEXT_PUBLIC_API_URL: "/api" },
+    async rewrites() {
+      return [
+        {
+          source: "/api/:path*",
+          destination: `${accountApiOrigin}/api/:path*`,
+        },
+      ];
+    },
+  }),
   experimental: {
     agentFeedback: true,
   },

@@ -37,7 +37,7 @@ export async function apiRequest<T>(
   } catch (error) {
     if (error instanceof TypeError) {
       throw new ApiError(
-        "Cannot reach SunCom account service. Start PostgreSQL and the API, then try again.",
+        "Cannot reach the SunCom account service. Please try again later.",
         0,
       );
     }

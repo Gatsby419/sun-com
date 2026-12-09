@@ -47,4 +47,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 Vercel deploys the Next.js frontend from `master`. The root `vercel.json` selects the Next.js preset, and `.vercelignore` excludes the standalone NestJS service in `api/` from the frontend build.
 
-Login and registration require a hosted NestJS API and PostgreSQL database. Set `NEXT_PUBLIC_API_URL` in Vercel to the hosted HTTPS API URL ending in `/api`.
+Login and registration require a hosted NestJS API and PostgreSQL database. Set `ACCOUNT_API_ORIGIN` in Vercel Production to the hosted HTTPS origin, without the `/api` suffix, then redeploy. Next.js forwards `/api/*` to the hosted service so that login cookies use the SunCom domain. Verify the connection at `/api/health` on the frontend.

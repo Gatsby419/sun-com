@@ -19,7 +19,7 @@ async function bootstrap(): Promise<void> {
     credentials: true,
   });
 
-  await app.listen(Number(process.env.API_PORT ?? 3001));
+  await app.listen(Number(process.env.API_PORT ?? process.env.PORT ?? 3001));
 }
 
 void bootstrap();
