@@ -1,9 +1,14 @@
 import { PostgresConnectionOptions } from "typeorm/driver/postgres/PostgresConnectionOptions";
 
 export function getDatabaseOptions(): PostgresConnectionOptions {
+  const url = process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim();
+  if (url) {
+    return { type: "postgres", url };
+  }
+
   const password = process.env.DATABASE_PASSWORD;
   if (!password) {
-    throw new Error("DATABASE_PASSWORD must be set in api/.env before starting the API.");
+    throw new Error("Set DATABASE_URL or configure the DATABASE_* environment variables before starting the API.");
   }
 
   return {

@@ -48,3 +48,5 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 Vercel deploys the Next.js frontend from `master`. The frontend project uses the Next.js preset, and `.vercelignore` excludes `api/` from its build. Deploy the API in a second Vercel project with Root Directory set to `api`, where `api/vercel.json` selects the NestJS preset.
 
 Login and registration require a hosted NestJS API and PostgreSQL database. Set `ACCOUNT_API_ORIGIN` in Vercel Production to the hosted HTTPS origin, without the `/api` suffix, then redeploy. Next.js forwards `/api/*` to the hosted service so that login cookies use the SunCom domain. Verify the connection at `/api/health` on the frontend.
+
+Connect the Neon integration to the API project so it receives `DATABASE_URL` in Production. Set `RUN_MIGRATIONS=true` on the API project for initial schema setup.
